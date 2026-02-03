@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sushmita, Be My Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe6f0, #fff);
+      font-family: 'Arial', sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 360px;
+    }
+
+    h1 {
+      color: #ff4d88;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ddd;
+      position: absolute;
+      left: 120px;
+      top: 0;
+    }
+
+    .result {
+      display: none;
+    }
+
+    .result img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #888;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/26/audio_9b6a2f4a1c.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="proposal">
+    <h1>Sushmita 💕</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 😌</button>
+    </div>
+
+    <div class="note">💗 (Tap “Yes” for a surprise)</div>
+  </div>
+
+  <div class="card result" id="result">
+    <h1>Good choice ❤️</h1>
+    <img src="https://i.imgflip.com/6yq3zr.jpg" alt="Good choice meme">
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const proposal = document.getElementById("proposal");
+    const result = document.getElementById("result");
+    const bgMusic = document.getElementById("bgMusic");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 220;
+      const y = Math.random() * 80;
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      bgMusic.play();
+      proposal.style.display = "none";
+      result.style.display = "block";
+    });
+  </script>
+
+</body>
+  </html>
